@@ -34,7 +34,8 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix ".debug"
-            resValue "string", "provider_authority", "de.danoeh.antennapod.debug.provider"
+            resValue "string", "app_name", "FlowPod"
+            resValue "string", "provider_authority", "com.klienux.flowpod.provider"
         }
         release {
             resValue "string", "provider_authority", "de.danoeh.antennapod.provider"
@@ -57,6 +58,12 @@ android {
 
     androidResources {
         additionalParameters += ["--no-version-vectors"]
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("debug")) { variant ->
+        variant.applicationId.set("com.klienux.flowpod")
     }
 }
 
