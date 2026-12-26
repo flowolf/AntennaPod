@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AppFunctionAppMetadata xmlns:appfn="http://schemas.android.com/apk/androidx.appfunctions"
+    appfn:instructions="A podcast player. It manages the user's podcast subscriptions, downloads episodes, plays them and keeps a playback queue. Use listSubscriptions to find the exact title or ID of a subscribed podcast." />

@@ -112,6 +112,7 @@ public class MediaLibrarySessionCallback implements MediaLibraryService.MediaLib
     @UnstableApi
     public MediaSession.ConnectionResult onConnect(@NonNull MediaSession session,
                                                    @NonNull MediaSession.ControllerInfo controller) {
+        Log.d(TAG, "onConnect: " + controller.getPackageName() + ", version=" + controller.getControllerVersion());
         SessionCommands sessionCommands = MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS
                 .buildUpon()
                 .add(SESSION_COMMAND_REWIND)
@@ -263,15 +264,8 @@ public class MediaLibrarySessionCallback implements MediaLibraryService.MediaLib
                 return playbackResumption(true); // "Play something" voice action
             }
             SettableFuture<MediaSession.MediaItemsWithStartPosition> future = SettableFuture.create();
-            Maybe.fromCallable(() -> {
-                List<FeedItem> results = DBReader.searchFeedItems(0, searchQuery, FeedItemFilter.unfiltered());
-                for (FeedItem result : results) {
-                    if (result.getMedia() != null) {
-                        return result.getMedia();
-                    }
-                }
-                return null;
-            })
+            Maybe.fromCallable(() -> VoiceSearchResolver.resolve(searchQuery,
+                            mediaItems.get(index).requestMetadata.extras))
                     .subscribeOn(Schedulers.io())
                     .subscribe(media -> {
                         long startPosition = SkipUtils.skipIntroIfNecessary(context, media);
