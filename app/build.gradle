@@ -1,12 +1,16 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.triplet.play) apply false
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.ktlint)
 }
 apply from: "../common.gradle"
 apply from: "../playFlavor.gradle"
 
 android {
     namespace "de.danoeh.antennapod"
+    compileSdk 37
+    enableKotlin true
 
     defaultConfig {
         // Version code schema:
@@ -125,6 +129,9 @@ dependencies {
     implementation libs.preferencesearch
     implementation libs.balloon
     implementation libs.recyclerview.swipedecorator
+    implementation libs.androidx.appfunctions
+    ksp libs.androidx.appfunctions.compiler
+    implementation libs.kotlinx.coroutines.android
 
     testImplementation libs.androidx.test.core
     testImplementation libs.junit
